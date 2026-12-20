@@ -108,6 +108,21 @@
   }
 }
 
+@keyframes brand-v-shine {
+  0%, 100% {
+    color: currentColor;
+    text-shadow: 0 0 0 rgba(129, 140, 248, 0);
+  }
+  50% {
+    color: #c7d2fe;
+    text-shadow: 0 0 7px rgba(129, 140, 248, 0.95), 0 0 18px rgba(99, 102, 241, 0.72);
+  }
+}
+
+.brand-v-shine {
+  animation: brand-v-shine 2.2s ease-in-out 1.8s infinite;
+}
+
 /* Lenis smooth scroll */
 html.lenis {
   height: auto;
@@ -236,3 +251,4 @@ html.lenis {
     filter: drop-shadow(0 0 12px rgba(165, 180, 252, 0.9));
   }
 }
+
