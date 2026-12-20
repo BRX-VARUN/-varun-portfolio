@@ -154,7 +154,7 @@ export default function Projects() {
       <AnimatePresence>
         {selected && selectedProject !== null && (
           <motion.div
-            className="fixed inset-0 z-[120] flex items-end justify-center bg-slate-950/75 p-0 backdrop-blur-none sm:items-center sm:bg-slate-950/65 sm:p-5 sm:backdrop-blur-xl md:p-8"
+            className={`fixed inset-0 z-[120] flex items-end justify-center bg-slate-950/75 p-0 backdrop-blur-none sm:items-center sm:bg-slate-950/65 sm:p-5 ${touchInput ? "" : "sm:backdrop-blur-xl"} md:p-8`}
             initial={touchInput ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
