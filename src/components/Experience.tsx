@@ -273,7 +273,7 @@ export default function Experience() {
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-accent/15 blur-[90px]"
                 animate={reduceMotion || touchInput ? undefined : { x: [0, -55, 0], y: [0, 45, 0], scale: [1, 1.15, 1] }}
-                transition={reduceMotion || touchInput ? undefined : { rotate: { duration: 36, ease: "linear", repeat: Infinity }, scale: { duration: 7, ease: "easeInOut", repeat: Infinity } }}
+                transition={reduceMotion || touchInput ? undefined : { duration: 9, ease: "easeInOut", repeat: Infinity }}
               />
               <motion.div
                 aria-hidden="true"
