@@ -29,7 +29,7 @@ export default function CustomCursor() {
   const handleLeave = useCallback(() => setActive(false), []);
 
   useEffect(() => {
-    const pointer = window.matchMedia("(pointer: fine)");
+    const pointer = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
     if (!pointer.matches) return;
 
     window.addEventListener("mousemove", handleMove, { passive: true });
@@ -61,3 +61,4 @@ export default function CustomCursor() {
     </div>
   );
 }
+

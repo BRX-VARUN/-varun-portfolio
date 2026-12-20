@@ -24,8 +24,8 @@ const config: Config = {
         cardhover: "rgba(255,255,255,0.06)",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Space Grotesk", "Inter", "system-ui", "sans-serif"],
+        sans: ["var(--font-geist)", "system-ui", "sans-serif"],
+        display: ["var(--font-geist)", "system-ui", "sans-serif"],
       },
       animation: {
         "fade-in": "fadeIn 0.5s ease-out",
@@ -78,3 +78,4 @@ const config: Config = {
   plugins: [],
 };
 export default config;
+

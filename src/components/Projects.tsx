@@ -124,20 +124,20 @@ export default function Projects() {
   }, [selectedProject, moveProject]);
 
   return (
-    <section id="projects" className="relative py-32">
+    <section id="projects" className="relative scroll-mt-20 py-24 sm:py-28 lg:py-36">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="mb-10 flex items-end justify-between gap-6 sm:mb-14"
         >
-          <h2 className="section-heading mb-4">Featured <span className="text-accent">Projects</span></h2>
-          <p className="section-subheading">AI, programming, and web projects I&apos;m learning from and building</p>
+          <div><p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-cyan-200/60 sm:text-xs">Selected work / 03</p><h2 className="section-heading">Projects <span className="text-white/35">&amp; experiments</span></h2><p className="section-subheading mt-4">A pair of projects exploring AI conversations and visual programming.</p></div>
+          <span className="mb-2 hidden font-mono text-[10px] tracking-[0.2em] text-white/25 lg:block">02 PROJECTS</span>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:auto-rows-[320px]">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:auto-rows-[340px] lg:gap-5">
           {projects.map((project, index) => (
             <ProjectCard
               key={project.title}
@@ -338,3 +338,4 @@ export default function Projects() {
     </section>
   );
 }
+

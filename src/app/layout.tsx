@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { LayoutGroup } from "framer-motion";
@@ -6,8 +7,16 @@ import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
 import Preloader from "@/components/Preloader";
+import Atmosphere from "@/components/Atmosphere";
+
+const geist = localFont({
+  src: "./fonts/GeistVF.woff",
+  variable: "--font-geist",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://brx-varun.github.io/-varun-portfolio/"),
   title: "Varun | Aspiring AI/ML Engineer",
   description:
     "Portfolio of Varun, a Diploma in CSE student at KPGU working toward a career in AI/ML engineering and web-based AI tools.",
@@ -21,6 +30,7 @@ export const metadata: Metadata = {
     "Portfolio",
   ],
   openGraph: {
+    url: "https://brx-varun.github.io/-varun-portfolio/",
     title: "Varun | Aspiring AI/ML Engineer",
     description:
       "A Diploma in CSE student at KPGU working toward AI/ML engineering and building useful AI tools for the web.",
@@ -40,18 +50,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-      </head>
-      <body className="antialiased">
+      <body className={`antialiased ${geist.variable}`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -60,6 +59,7 @@ export default function RootLayout({
         >
           <LayoutGroup id="portfolio-brand">
             <Preloader />
+            <Atmosphere />
             <SmoothScroll>
               <CustomCursor />
               <Navbar />

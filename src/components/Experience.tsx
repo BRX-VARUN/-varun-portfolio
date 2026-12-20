@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowDown,
   ArrowLeft,
@@ -54,10 +54,7 @@ const projects: Project[] = [
         body: "My long-term aim is to become an AI/ML engineer. I’m especially interested in the point where machine learning meets web development, so that useful AI features can be reached through a simple browser experience.",
       },
     ],
-    links: [
-      { label: "Tejas KP AI Software", href: "https://tejaskpaisoftware.com/" },
-      { label: "View Certificate", href: "/certificates/ai-ml-certificate.pdf" },
-    ],
+    links: [{ label: "Tejas KP AI Software", href: "https://tejaskpaisoftware.com/" }],
   },
   {
     id: "nexus-ai",
@@ -135,6 +132,7 @@ const itemVariants = {
 };
 
 export default function Experience() {
+  const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -179,7 +177,7 @@ export default function Experience() {
   };
 
   return (
-    <section id="experience" ref={sectionRef} className="relative py-32">
+    <section id="experience" ref={sectionRef} className="relative scroll-mt-20 py-24 sm:py-28 lg:py-36">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -188,14 +186,15 @@ export default function Experience() {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <h2 className="section-heading mb-4">Learning &amp; Projects</h2>
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-cyan-200/60 sm:text-xs">Journey / 02</p>
+          <h2 className="section-heading mb-4">Learning <span className="text-white/35">in practice.</span></h2>
           <p className="section-subheading">
             Learning AI/ML and building toward useful AI-powered web tools
           </p>
         </motion.div>
 
         <div className="relative">
-          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-border">
+          <div className="absolute bottom-0 left-0 top-0 w-px bg-white/[0.07] md:left-8">
             <motion.div className="w-full bg-accent origin-top" style={{ height: lineHeight }} />
           </div>
 
@@ -214,7 +213,7 @@ export default function Experience() {
                   layoutId={`learning-project-${project.id}`}
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className={`group relative block w-full overflow-hidden rounded-2xl border border-border bg-card p-6 text-left shadow-sm transition-colors hover:border-accent/50 md:p-8 ${activeIndex === index ? "invisible" : ""}`}
+                  className={`group relative block w-full overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#090e19]/70 p-5 text-left shadow-[0_22px_65px_rgba(0,0,0,.15)] backdrop-blur-lg transition-[border-color,background-color] hover:border-cyan-100/20 hover:bg-[#0b1220]/85 sm:rounded-[2rem] sm:p-7 md:p-8 ${activeIndex === index ? "invisible" : ""}`}
                   whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.99 }}
                   aria-label={`Open details for ${project.title}`}
@@ -271,14 +270,14 @@ export default function Experience() {
               <motion.div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-accent/15 blur-[90px]"
-                animate={{ x: [0, -55, 0], y: [0, 45, 0], scale: [1, 1.15, 1] }}
-                transition={{ duration: 9, ease: "easeInOut", repeat: Infinity }}
+                animate={reduceMotion ? undefined : { x: [0, -55, 0], y: [0, 45, 0], scale: [1, 1.15, 1] }}
+                transition={reduceMotion ? undefined : { duration: 9, ease: "easeInOut", repeat: Infinity }}
               />
               <motion.div
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-52 -left-32 h-[28rem] w-[28rem] rounded-full border border-accent/10"
-                animate={{ rotate: 360, scale: [1, 1.08, 1] }}
-                transition={{ rotate: { duration: 36, ease: "linear", repeat: Infinity }, scale: { duration: 7, ease: "easeInOut", repeat: Infinity } }}
+                animate={reduceMotion ? undefined : { rotate: 360, scale: [1, 1.08, 1] }}
+                transition={reduceMotion ? undefined : { rotate: { duration: 36, ease: "linear", repeat: Infinity }, scale: { duration: 7, ease: "easeInOut", repeat: Infinity } }}
               />
               <header className="relative flex items-start justify-between gap-5 border-b border-border/70 px-6 pb-5 pt-7 sm:px-9 sm:pb-6 sm:pt-9">
                 <div>
@@ -385,3 +384,4 @@ export default function Experience() {
     </section>
   );
 }
+

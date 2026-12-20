@@ -2,16 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 @layer base {
   * {
     @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply text-foreground font-sans;
+    background: #050811;
     overflow-x: hidden;
+  }
+
+  html {
+    background: #050811;
   }
 
   ::selection {
@@ -123,6 +126,138 @@
   animation: brand-v-shine 2.2s ease-in-out 1.8s infinite;
 }
 
+.ambient-scene {
+  --pointer-x: 0px;
+  --pointer-y: 0px;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(20, 40, 76, 0.34), transparent 56%),
+    linear-gradient(180deg, #050811 0%, #080b16 48%, #060812 100%);
+}
+
+.ambient-aurora {
+  position: absolute;
+  width: min(72vw, 950px);
+  height: min(54vw, 700px);
+  border-radius: 9999px;
+  filter: blur(95px);
+  opacity: 0.19;
+  transform: translate3d(var(--pointer-x), var(--pointer-y), 0);
+  will-change: transform;
+}
+
+.ambient-aurora-a {
+  top: -26%;
+  left: -18%;
+  background: radial-gradient(ellipse, rgba(41, 115, 222, 0.8), rgba(32, 55, 129, 0.14) 53%, transparent 72%);
+  animation: aurora-drift-a 52s ease-in-out infinite alternate;
+}
+
+.ambient-aurora-b {
+  right: -24%;
+  top: 24%;
+  background: radial-gradient(ellipse, rgba(111, 67, 208, 0.55), rgba(43, 88, 184, 0.15) 53%, transparent 72%);
+  animation: aurora-drift-b 64s ease-in-out infinite alternate;
+}
+
+.ambient-grid {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -56%;
+  height: 100%;
+  opacity: 0.11;
+  transform: perspective(680px) rotateX(62deg) translate3d(var(--pointer-x), var(--pointer-y), 0);
+  transform-origin: center top;
+  background-image:
+    linear-gradient(rgba(125, 160, 225, 0.27) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 160, 225, 0.27) 1px, transparent 1px);
+  background-size: 62px 62px;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 75%, transparent);
+}
+
+.ambient-architecture {
+  position: absolute;
+  width: 34vw;
+  height: 75vh;
+  max-width: 480px;
+  border: 1px solid rgba(132, 164, 219, 0.055);
+  border-radius: 48% 48% 18% 18%;
+  opacity: 0.55;
+  transform: perspective(900px) rotateY(-35deg) rotateZ(-13deg) translate3d(var(--pointer-x), var(--pointer-y), 0);
+  box-shadow: inset 0 0 80px rgba(73, 113, 190, 0.025), 0 0 90px rgba(27, 62, 126, 0.04);
+}
+
+.ambient-architecture::before,
+.ambient-architecture::after {
+  position: absolute;
+  content: "";
+  inset: 8% 14%;
+  border: 1px solid rgba(130, 160, 219, 0.045);
+  border-radius: inherit;
+}
+
+.ambient-architecture::after {
+  inset: 0 48%;
+  border-width: 0 1px;
+  border-radius: 0;
+}
+
+.ambient-architecture-a {
+  top: 13%;
+  left: -22%;
+}
+
+.ambient-architecture-b {
+  right: -22%;
+  bottom: -16%;
+  transform: perspective(900px) rotateY(35deg) rotateZ(13deg) translate3d(calc(var(--pointer-x) * -1), calc(var(--pointer-y) * -1), 0);
+}
+
+.ambient-atmosphere-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: radial-gradient(rgba(255,255,255,0.68) 0.55px, transparent 0.7px);
+  background-size: 5px 5px;
+}
+
+@keyframes aurora-drift-a {
+  from { transform: translate3d(-2vw, -1vh, 0) scale(0.94); }
+  to { transform: translate3d(6vw, 5vh, 0) scale(1.08); }
+}
+
+@keyframes aurora-drift-b {
+  from { transform: translate3d(2vw, 3vh, 0) scale(1.02); }
+  to { transform: translate3d(-6vw, -4vh, 0) scale(0.93); }
+}
+
+@media (max-width: 768px) {
+  .ambient-aurora {
+    width: 95vw;
+    height: 75vh;
+    filter: blur(72px);
+    opacity: 0.13;
+    animation-duration: 80s;
+  }
+  .ambient-grid { opacity: 0.045; }
+  .ambient-architecture { opacity: 0.2; width: 68vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-aurora,
+  .ambient-architecture,
+  .brand-v-shine {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
 /* Lenis smooth scroll */
 html.lenis {
   height: auto;
@@ -161,7 +296,7 @@ html.lenis {
 }
 
 /* Lightweight pointer lens: the center stays on the pointer while the segmented halo catches up. */
-@media (pointer: fine) and (min-width: 768px) {
+@media (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   body,
   a,
   button,
