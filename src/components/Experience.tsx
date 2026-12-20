@@ -215,7 +215,7 @@ export default function Experience() {
                   layoutId={touchInput ? undefined : `learning-project-${project.id}`}
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className={`group relative block w-full overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#090e19]/70 p-5 text-left shadow-[0_22px_65px_rgba(0,0,0,.15)] backdrop-blur-none sm:backdrop-blur-lg ${touchInput ? "" : "transition-[border-color,background-color] hover:border-cyan-100/20 hover:bg-[#0b1220]/85"} sm:rounded-[2rem] sm:p-7 md:p-8 ${activeIndex === index ? "invisible" : ""}`}
+                  className={`group relative block w-full overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#090e19]/70 p-5 text-left shadow-[0_22px_65px_rgba(0,0,0,.15)] backdrop-blur-none ${touchInput ? "" : "sm:backdrop-blur-lg transition-[border-color,background-color] hover:border-cyan-100/20 hover:bg-[#0b1220]/85"} sm:rounded-[2rem] sm:p-7 md:p-8 ${activeIndex === index ? "invisible" : ""}`}
                   whileHover={touchInput ? undefined : { y: -3 }}
                   whileTap={touchInput ? undefined : { scale: 0.99 }}
                   aria-label={`Open details for ${project.title}`}
@@ -246,7 +246,7 @@ export default function Experience() {
       <AnimatePresence>
         {activeProject && activeIndex !== null && (
           <motion.div
-            className="fixed inset-0 z-[120] flex items-end justify-center bg-slate-950/75 p-0 backdrop-blur-none sm:items-center sm:bg-slate-950/55 sm:p-5 sm:backdrop-blur-xl md:p-8"
+            className={`fixed inset-0 z-[120] flex items-end justify-center bg-slate-950/75 p-0 backdrop-blur-none sm:items-center sm:bg-slate-950/55 sm:p-5 ${touchInput ? "" : "sm:backdrop-blur-xl"} md:p-8`}
             initial={touchInput ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
