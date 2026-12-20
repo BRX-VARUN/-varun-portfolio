@@ -174,7 +174,7 @@ export default function Projects() {
               exit={touchInput ? { opacity: 0, y: 8 } : { opacity: 0, y: 52, scale: 0.97, rotateX: -3 }}
               transition={touchInput ? { type: "tween", duration: 0.18 } : { type: "spring", stiffness: 220, damping: 26, mass: 0.8 }}
               className="relative flex h-[100dvh] w-full max-w-6xl flex-col overflow-hidden rounded-t-[1.5rem] border border-white/10 bg-[#0c0e16] pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] shadow-[0_30px_140px_rgba(0,0,0,0.72)] sm:h-[min(88dvh,900px)] sm:rounded-[2rem] sm:pb-0 sm:pt-0"
-              style={{ transformPerspective: 1400 }}
+              style={touchInput ? undefined : { transformPerspective: 1400 }}
             >
               <div className={selected.gradient + " pointer-events-none absolute inset-0 opacity-80"} />
               <motion.div
@@ -238,7 +238,7 @@ export default function Projects() {
                           {selected.tech.map((technology, index) => (
                             <motion.span
                               key={technology}
-                              initial={{ opacity: 0, y: 8 }}
+                              initial={touchInput ? false : { opacity: 0, y: 8 }}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: 0.12 + index * 0.05 }}
                               className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[10px] font-medium tracking-wide text-white/70"
@@ -262,7 +262,7 @@ export default function Projects() {
 
                     <main className="p-5 sm:p-8 lg:p-10">
                       <motion.p
-                        initial={{ opacity: 0, x: -12 }}
+                        initial={touchInput ? false : { opacity: 0, x: -12 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.06 }}
                         className={`mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] ${selected.accent}`}
@@ -271,7 +271,7 @@ export default function Projects() {
                       </motion.p>
                       <motion.h3
                         id="featured-project-title"
-                        initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
+                        initial={touchInput ? false : { opacity: 0, y: 14, filter: "blur(8px)" }}
                         animate={touchInput ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
                         transition={{ duration: 0.45, delay: 0.1 }}
                         className="text-4xl font-display font-bold tracking-tight text-white sm:text-5xl"
@@ -284,7 +284,7 @@ export default function Projects() {
                         {selected.sections.map((section, sectionIndex) => (
                           <motion.section
                             key={section.title}
-                            initial={{ opacity: 0, y: 18 }}
+                            initial={touchInput ? false : { opacity: 0, y: 18 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.4, delay: 0.15 + sectionIndex * 0.08 }}
                           >
