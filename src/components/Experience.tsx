@@ -247,7 +247,7 @@ export default function Experience() {
         {activeProject && activeIndex !== null && (
           <motion.div
             className="fixed inset-0 z-[120] flex items-end justify-center bg-slate-950/75 p-0 backdrop-blur-none sm:items-center sm:bg-slate-950/55 sm:p-5 sm:backdrop-blur-xl md:p-8"
-            initial={{ opacity: 0 }}
+            initial={touchInput ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: touchInput ? 0.18 : 0.28 }}
