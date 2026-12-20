@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
+import { LayoutGroup } from "framer-motion";
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
@@ -57,14 +58,17 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <Preloader />
-          <SmoothScroll>
-            <CustomCursor />
-            <Navbar />
-            <main>{children}</main>
-          </SmoothScroll>
+          <LayoutGroup id="portfolio-brand">
+            <Preloader />
+            <SmoothScroll>
+              <CustomCursor />
+              <Navbar />
+              <main>{children}</main>
+            </SmoothScroll>
+          </LayoutGroup>
         </ThemeProvider>
       </body>
     </html>
   );
 }
+
