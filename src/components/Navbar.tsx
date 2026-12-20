@@ -74,7 +74,7 @@ export default function Navbar() {
               whileHover={{ scale: 1.05 }}
             >
               <span className="text-accent">{'<'}</span>
-              <span className="text-foreground">V</span>
+              <motion.span layoutId="portfolio-brand-v" className="inline-block text-foreground">V</motion.span>
               <span className="text-accent">{'/>'}</span>
             </motion.a>
 
@@ -157,3 +157,4 @@ export default function Navbar() {
     </>
   );
 }
+
