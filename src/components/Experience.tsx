@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useTouchInput } from "@/lib/useTouchInput";
 import {
   ArrowDown,
   ArrowLeft,
@@ -132,6 +133,7 @@ const itemVariants = {
 };
 
 export default function Experience() {
+  const touchInput = useTouchInput();
   const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -210,12 +212,12 @@ export default function Experience() {
               >
                 <div className="absolute left-[-4px] md:left-[28px] top-8 w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-background" />
                 <motion.button
-                  layoutId={`learning-project-${project.id}`}
+                  layoutId={touchInput ? undefined : `learning-project-${project.id}`}
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className={`group relative block w-full overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#090e19]/70 p-5 text-left shadow-[0_22px_65px_rgba(0,0,0,.15)] backdrop-blur-lg transition-[border-color,background-color] hover:border-cyan-100/20 hover:bg-[#0b1220]/85 sm:rounded-[2rem] sm:p-7 md:p-8 ${activeIndex === index ? "invisible" : ""}`}
-                  whileHover={{ y: -3 }}
-                  whileTap={{ scale: 0.99 }}
+                  className={`group relative block w-full overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#090e19]/70 p-5 text-left shadow-[0_22px_65px_rgba(0,0,0,.15)] backdrop-blur-none sm:backdrop-blur-lg transition-[border-color,background-color] hover:border-cyan-100/20 hover:bg-[#0b1220]/85 sm:rounded-[2rem] sm:p-7 md:p-8 ${activeIndex === index ? "invisible" : ""}`}
+                  whileHover={touchInput ? undefined : { y: -3 }}
+                  whileTap={touchInput ? undefined : { scale: 0.99 }}
                   aria-label={`Open details for ${project.title}`}
                 >
                   <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.accent} opacity-70`} />
@@ -244,11 +246,11 @@ export default function Experience() {
       <AnimatePresence>
         {activeProject && activeIndex !== null && (
           <motion.div
-            className="fixed inset-0 z-[120] flex items-end justify-center bg-slate-950/55 p-0 backdrop-blur-xl sm:items-center sm:p-5 md:p-8"
-            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            animate={{ opacity: 1, backdropFilter: "blur(18px)" }}
-            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            transition={{ duration: 0.28 }}
+            className="fixed inset-0 z-[120] flex items-end justify-center bg-slate-950/75 p-0 backdrop-blur-none sm:items-center sm:bg-slate-950/55 sm:p-5 sm:backdrop-blur-xl md:p-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: touchInput ? 0.18 : 0.28 }}
             onMouseDown={(event) => {
               if (event.target === event.currentTarget) setActiveIndex(null);
             }}
@@ -256,28 +258,28 @@ export default function Experience() {
           >
             <motion.article
               key={activeProject.id}
-              layoutId={`learning-project-${activeProject.id}`}
+              layoutId={touchInput ? undefined : `learning-project-${activeProject.id}`}
               role="dialog"
               aria-modal="true"
               aria-labelledby={`${activeProject.id}-title`}
-              initial={{ opacity: 0.65, y: 70, scale: 0.96 }}
+              initial={touchInput ? { opacity: 0, y: 12 } : { opacity: 0.65, y: 70, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 60, scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 250, damping: 28, mass: 0.8 }}
-              className="relative flex h-[92dvh] w-full max-w-4xl origin-bottom flex-col overflow-hidden rounded-t-[2rem] border border-white/10 bg-background shadow-[0_30px_120px_rgba(0,0,0,0.65)] sm:h-[min(84dvh,820px)] sm:rounded-[2rem]"
+              exit={touchInput ? { opacity: 0, y: 8 } : { opacity: 0, y: 60, scale: 0.96 }}
+              transition={touchInput ? { type: "tween", duration: 0.18 } : { type: "spring", stiffness: 250, damping: 28, mass: 0.8 }}
+              className="relative flex h-[100dvh] w-full max-w-4xl origin-bottom flex-col overflow-hidden rounded-t-[2rem] border border-white/10 bg-background pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] shadow-[0_30px_120px_rgba(0,0,0,0.65)] sm:h-[min(84dvh,820px)] sm:rounded-[2rem] sm:pb-0 sm:pt-0"
             >
               <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${activeProject.accent}`} />
               <motion.div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-accent/15 blur-[90px]"
-                animate={reduceMotion ? undefined : { x: [0, -55, 0], y: [0, 45, 0], scale: [1, 1.15, 1] }}
-                transition={reduceMotion ? undefined : { duration: 9, ease: "easeInOut", repeat: Infinity }}
+                animate={reduceMotion || touchInput ? undefined : { x: [0, -55, 0], y: [0, 45, 0], scale: [1, 1.15, 1] }}
+                transition={reduceMotion || touchInput ? undefined : { rotate: { duration: 36, ease: "linear", repeat: Infinity }, scale: { duration: 7, ease: "easeInOut", repeat: Infinity } }}
               />
               <motion.div
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-52 -left-32 h-[28rem] w-[28rem] rounded-full border border-accent/10"
-                animate={reduceMotion ? undefined : { rotate: 360, scale: [1, 1.08, 1] }}
-                transition={reduceMotion ? undefined : { rotate: { duration: 36, ease: "linear", repeat: Infinity }, scale: { duration: 7, ease: "easeInOut", repeat: Infinity } }}
+                animate={reduceMotion || touchInput ? undefined : { rotate: 360, scale: [1, 1.08, 1] }}
+                transition={reduceMotion || touchInput ? undefined : { rotate: { duration: 36, ease: "linear", repeat: Infinity }, scale: { duration: 7, ease: "inOut", repeat: Infinity } }}
               />
               <header className="relative flex items-start justify-between gap-5 border-b border-border/70 px-6 pb-5 pt-7 sm:px-9 sm:pb-6 sm:pt-9">
                 <div>
@@ -301,9 +303,9 @@ export default function Experience() {
                 data-lenis-prevent-touch
                 onWheel={handleDetailWheel}
                 className="relative min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-6 py-6 sm:px-9 sm:py-8"
-                initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                initial={touchInput ? { opacity: 0, y: 8 } : { opacity: 0, y: 24, filter: "blur(8px)" }}
+                animate={touchInput ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={touchInput ? { duration: 0.2 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="space-y-8 pb-2">
                   {activeProject.sections.map((section, sectionIndex) => (
