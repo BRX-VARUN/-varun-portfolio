@@ -11,6 +11,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTouchInput } from "@/lib/useTouchInput";
 
 interface Project {
   title: string;
@@ -31,12 +32,13 @@ interface ProjectCardProps {
 
 function NexusPreview({ large = false }: { large?: boolean }) {
   const reduceMotion = useReducedMotion();
+  const touchInput = useTouchInput();
   return (
     <div className={cn("relative overflow-hidden rounded-xl border border-cyan-300/10 bg-[#0b1020]/90 p-3", large ? "h-[180px] sm:h-[220px] sm:p-5" : "h-[116px] sm:h-[124px]")}>
       <motion.div
         className="absolute -right-8 -top-14 h-36 w-36 rounded-full bg-cyan-400/20 blur-3xl"
-        animate={reduceMotion ? undefined : { x: [0, -12, 0], y: [0, 10, 0], scale: [1, 1.18, 1] }}
-        transition={reduceMotion ? undefined : { duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        animate={reduceMotion || touchInput ? undefined : { x: [0, -12, 0], y: [0, 10, 0], scale: [1, 1.18, 1] }}
+        transition={reduceMotion || touchInput ? undefined : { duration: 5, repeat: Infinity, ease: "easeInOut" }}
       />
       <div className="relative flex items-center gap-2 border-b border-white/10 pb-2">
         <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-cyan-300/15 text-cyan-200">
@@ -74,10 +76,11 @@ function NexusPreview({ large = false }: { large?: boolean }) {
 
 function VisualFlowPreview({ large = false }: { large?: boolean }) {
   const reduceMotion = useReducedMotion();
+  const touchInput = useTouchInput();
   return (
     <div className={cn("relative overflow-hidden rounded-xl border border-violet-300/15 bg-[#100d20] p-3", large ? "h-[180px] sm:h-[220px] sm:p-5" : "h-[116px] sm:h-[124px]")}>
       <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(167,139,250,.14)_1px,transparent_1px),linear-gradient(90deg,rgba(167,139,250,.14)_1px,transparent_1px)] [background-size:20px_20px]" />
-      <motion.div className="absolute -right-12 -top-20 h-48 w-48 rounded-full bg-fuchsia-500/20 blur-3xl" animate={reduceMotion ? undefined : { scale: [0.85, 1.2, 0.85], opacity: [0.5, 0.9, 0.5] }} transition={reduceMotion ? undefined : { duration: 5, repeat: Infinity, ease: "easeInOut" }} />
+      <motion.div className="absolute -right-12 -top-20 h-48 w-48 rounded-full bg-fuchsia-500/20 blur-3xl" animate={reduceMotion || touchInput ? undefined : { scale: [0.85, 1.2, 0.85], opacity: [0.5, 0.9, 0.5] }} transition={reduceMotion || touchInput ? undefined : { duration: 5, repeat: Infinity, ease: "easeInOut" }} />
       <div className="relative mb-2 flex items-center gap-2"><Workflow className="h-3.5 w-3.5 text-fuchsia-200" /><span className="text-[9px] font-semibold tracking-[0.14em] text-violet-100/80">VISUALFLOW <span className="text-fuchsia-300">/</span> LIVE WORKSPACE</span><span className="ml-auto rounded-full border border-lime-300/20 bg-lime-300/10 px-2 py-0.5 text-[7px] tracking-wider text-lime-200">SYNCED</span></div>
       <div className={cn("relative grid grid-cols-3 gap-1.5", large ? "h-[132px] sm:h-[158px] sm:gap-3" : "h-[76px]")}>
         <div className="rounded-lg border border-sky-300/15 bg-[#080b17]/80 p-2"><div className="mb-2 flex items-center gap-1"><span className="h-1 w-1 rounded-full bg-fuchsia-300"/><span className="text-[6px] tracking-widest text-white/35">CODE</span></div><div className="space-y-1 font-mono text-[7px] leading-none"><p className="text-violet-200">If score &gt; 0</p><p className="pl-1 text-sky-200/80">Display result</p><p className="text-fuchsia-200/70">Else</p></div></div>
@@ -93,6 +96,7 @@ export function ProjectPreview({ title, large = false }: { title: string; large?
 
 export default function ProjectCard({ project, index, onClick }: ProjectCardProps) {
   const reduceMotion = useReducedMotion();
+  const touchInput = useTouchInput();
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
@@ -102,13 +106,13 @@ export default function ProjectCard({ project, index, onClick }: ProjectCardProp
 
   return (
     <motion.div
-      layoutId={`featured-project-${project.title}`}
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 30, filter: "blur(8px)" }}
+      layoutId={touchInput ? undefined : `featured-project-${project.title}`}
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: touchInput ? 14 : 30, filter: touchInput ? "none" : "blur(8px)" }}
       whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.65, delay: index * 0.13, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={reduceMotion ? undefined : { y: -5 }}
-      whileTap={reduceMotion ? undefined : { scale: 0.99 }}
+      whileHover={reduceMotion || touchInput ? undefined : { y: -5 }}
+      whileTap={reduceMotion || touchInput ? undefined : { scale: 0.99 }}
       onClick={onClick}
       onKeyDown={handleKeyDown}
       role="button"
