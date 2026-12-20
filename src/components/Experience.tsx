@@ -279,7 +279,7 @@ export default function Experience() {
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-52 -left-32 h-[28rem] w-[28rem] rounded-full border border-accent/10"
                 animate={reduceMotion || touchInput ? undefined : { rotate: 360, scale: [1, 1.08, 1] }}
-                transition={reduceMotion || touchInput ? undefined : { rotate: { duration: 36, ease: "linear", repeat: Infinity }, scale: { duration: 7, ease: "inOut", repeat: Infinity } }}
+                transition={reduceMotion || touchInput ? undefined : { rotate: { duration: 36, ease: "linear", repeat: Infinity }, scale: { duration: 7, ease: "easeInOut", repeat: Infinity } }}
               />
               <header className="relative flex items-start justify-between gap-5 border-b border-border/70 px-6 pb-5 pt-7 sm:px-9 sm:pb-6 sm:pt-9">
                 <div>
