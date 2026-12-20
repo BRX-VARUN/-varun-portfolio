@@ -1,93 +1,81 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useAnimate, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-type IntroStage = "joining" | "loading" | "settling" | "complete";
-
 export default function Preloader() {
-  const [stage, setStage] = useState<IntroStage>("joining");
+  const [scope, animate] = useAnimate();
+  const [complete, setComplete] = useState(false);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const timers = reduceMotion
-      ? [window.setTimeout(() => setStage("complete"), 150)]
-      : [
-          window.setTimeout(() => setStage("loading"), 900),
-          window.setTimeout(() => setStage("settling"), 1650),
-          window.setTimeout(() => setStage("complete"), 2350),
-        ];
+    let cancelled = false;
+    document.documentElement.dataset.portfolioIntroDone = "false";
 
-    return () => timers.forEach(window.clearTimeout);
-  }, [reduceMotion]);
+    const run = async () => {
+      const logo = scope.current?.querySelector("[data-loading-v]") as HTMLElement | undefined;
+      if (!logo) return;
+      const destination = document.querySelector<HTMLElement>("[data-intro-first-letter]");
+
+      if (!reduceMotion) {
+        await Promise.all([
+          animate(logo, { scale: [1, 1.045, 1], filter: ["drop-shadow(0 0 8px rgba(89,169,255,.24))", "drop-shadow(0 0 20px rgba(89,169,255,.62))", "drop-shadow(0 0 10px rgba(89,169,255,.32))"] }, {
+            duration: 1.15,
+            ease: "easeInOut",
+          }),
+          animate("[data-loading-line]", { scaleX: [0.12, 1] }, { duration: 1.05, ease: [0.22, 1, 0.36, 1] }),
+        ]);
+      }
+      if (cancelled) return;
+
+      await document.fonts.ready;
+      logo.style.transformOrigin = "top left";
+      const sourceRect = logo.getBoundingClientRect();
+      const targetRect = destination?.getBoundingClientRect();
+      if (targetRect && sourceRect.width > 0 && sourceRect.height > 0) {
+        await Promise.all([
+          animate(logo, {
+            x: targetRect.left - sourceRect.left,
+            y: targetRect.top - sourceRect.top,
+            scaleX: targetRect.width / sourceRect.width,
+            scaleY: targetRect.height / sourceRect.height,
+            filter: "drop-shadow(0 0 4px rgba(89,169,255,.28))",
+          }, { duration: reduceMotion ? 0 : 0.95, ease: [0.68, 0, 0.22, 1] }),
+          animate("[data-loading-line]", { opacity: 0 }, { duration: reduceMotion ? 0 : 0.25, ease: "easeOut" }),
+        ]);
+      }
+      if (cancelled) return;
+
+      document.documentElement.dataset.portfolioIntroDone = "true";
+      window.dispatchEvent(new Event("portfolio:intro-name-arrived"));
+      setComplete(true);
+    };
+
+    void run();
+    return () => { cancelled = true; };
+  }, [animate, reduceMotion, scope]);
+
+  if (complete) return null;
 
   return (
-    <AnimatePresence>
-      {stage !== "complete" && (
-        <motion.div
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.42, ease: "easeInOut" }}
-          className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-background"
-          aria-label="Loading portfolio"
-          role="status"
-        >
-          <div className="relative flex h-44 w-40 items-center justify-center sm:h-52 sm:w-48">
-            <motion.span
-              aria-hidden="true"
-              initial={{ opacity: 0, x: 100, rotate: 0, scaleY: 0.55 }}
-              animate={{
-                opacity: stage === "settling" ? 0 : 1,
-                x: 0,
-                rotate: -24,
-                scaleY: 1,
-              }}
-              transition={{ duration: 0.82, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute left-1/2 top-1/2 h-28 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-b from-violet-300 via-accent to-cyan-300 shadow-[0_0_22px_rgba(129,140,248,0.75)] sm:h-36 sm:w-2.5"
-            />
-            <motion.span
-              aria-hidden="true"
-              initial={{ opacity: 0, x: -100, rotate: 0, scaleY: 0.55 }}
-              animate={{
-                opacity: stage === "settling" ? 0 : 1,
-                x: 0,
-                rotate: 24,
-                scaleY: 1,
-              }}
-              transition={{ duration: 0.82, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute left-1/2 top-1/2 h-28 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-b from-violet-300 via-accent to-cyan-300 shadow-[0_0_22px_rgba(129,140,248,0.75)] sm:h-36 sm:w-2.5"
-            />
-
-            <motion.span
-              layoutId="portfolio-brand-v"
-              initial={{ opacity: 0, scale: 0.78, filter: "drop-shadow(0 0 0px rgba(129,140,248,0))" }}
-              animate={{
-                opacity: stage === "settling" ? 1 : 0,
-                scale: stage === "settling" ? 1 : 0.78,
-                filter: stage === "settling"
-                  ? "drop-shadow(0 0 24px rgba(129,140,248,0.95))"
-                  : "drop-shadow(0 0 0px rgba(129,140,248,0))",
-              }}
-              transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 inline-block font-display text-7xl font-bold leading-none text-accent sm:text-8xl"
-            >
-              V
-            </motion.span>
-
-            <motion.div
-              aria-hidden="true"
-              initial={{ opacity: 0, scaleX: 0 }}
-              animate={{
-                opacity: stage === "loading" ? 1 : 0,
-                scaleX: stage === "loading" ? 1 : 0,
-              }}
-              transition={{ duration: 0.48, ease: "easeOut" }}
-              className="absolute bottom-3 h-px w-28 origin-left bg-gradient-to-r from-transparent via-cyan-300 to-transparent shadow-[0_0_10px_rgba(103,232,249,0.8)] sm:w-36"
-            />
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <motion.div
+      ref={scope}
+      className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-[#03060d]"
+      aria-label="Loading portfolio"
+      role="status"
+    >
+      <motion.span
+        data-loading-v
+        style={{ transformOrigin: "center" }}
+        className="inline-block font-display text-[clamp(6rem,18vw,10rem)] font-semibold uppercase leading-[0.78] tracking-[-0.09em] text-white"
+        aria-hidden="true"
+      >
+        V
+      </motion.span>
+      <div className="absolute left-1/2 top-[calc(50%+5.8rem)] -translate-x-1/2">
+        <motion.div data-loading-line className="h-px w-20 origin-left bg-gradient-to-r from-transparent via-cyan-200/80 to-transparent shadow-[0_0_12px_rgba(103,232,249,.55)]" />
+      </div>
+    </motion.div>
   );
 }
 
