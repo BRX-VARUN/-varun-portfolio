@@ -46,12 +46,12 @@ function NexusPreview({ large = false }: { large?: boolean }) {
         </div>
         <span className="text-[10px] font-semibold tracking-[0.16em] text-white/80">NEXUS AI</span>
         <span className="ml-auto flex items-center gap-1 text-[9px] text-emerald-300/80">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" /> READY
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> READY
         </span>
       </div>
       <div className="relative mt-2.5 flex flex-col gap-1.5">
         <motion.div
-          initial={{ opacity: 0.65, x: -5 }}
+          initial={touchInput ? false : { opacity: 0.65, x: -5 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.15 }}
           className="w-fit max-w-[72%] rounded-xl rounded-tl-sm border border-white/5 bg-white/[0.07] px-2.5 py-1.5 text-[9px] text-slate-200/80"
@@ -59,7 +59,7 @@ function NexusPreview({ large = false }: { large?: boolean }) {
           Ask a question to get started...
         </motion.div>
         <motion.div
-          initial={{ opacity: 0.5, x: 7 }}
+          initial={touchInput ? false : { opacity: 0.5, x: 7 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.32 }}
           className="ml-auto flex w-fit max-w-[72%] items-center gap-1.5 rounded-xl rounded-tr-sm border border-cyan-300/15 bg-cyan-300/10 px-2.5 py-1.5 text-[9px] text-cyan-100/90"
@@ -108,9 +108,9 @@ export default function ProjectCard({ project, index, onClick }: ProjectCardProp
     <motion.div
       layoutId={touchInput ? undefined : `featured-project-${project.title}`}
       initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: touchInput ? 14 : 30, filter: touchInput ? "none" : "blur(8px)" }}
-      whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
+      whileInView={reduceMotion || touchInput ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.65, delay: index * 0.13, ease: [0.22, 1, 0.36, 1] }}
+      transition={touchInput ? { duration: 0.2, delay: index * 0.04 } : { duration: 0.65, delay: index * 0.13, ease: [0.22, 1, 0.36, 1] }}
       whileHover={reduceMotion || touchInput ? undefined : { y: -5 }}
       whileTap={reduceMotion || touchInput ? undefined : { scale: 0.99 }}
       onClick={onClick}
@@ -120,11 +120,12 @@ export default function ProjectCard({ project, index, onClick }: ProjectCardProp
       aria-label={`Open ${project.title} project details`}
       className={cn(
         "group relative h-full w-full overflow-hidden rounded-[1.6rem] border border-white/[0.075] bg-[#090e19]/80 p-0 text-left shadow-[0_20px_60px_rgba(0,0,0,.18)]",
-        "cursor-pointer transition-[border-color,box-shadow,background-color] duration-500 hover:border-cyan-100/20 hover:bg-[#0b1220]/90 hover:shadow-[0_28px_72px_rgba(24,79,146,.13)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100/50"
+        "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100/50",
+        !touchInput && "transition-[border-color,box-shadow,background-color] duration-500 hover:border-cyan-100/20 hover:bg-[#0b1220]/90 hover:shadow-[0_28px_72px_rgba(24,79,146,.13)]"
       )}
     >
       <div className={cn("pointer-events-none absolute inset-0 opacity-75", project.gradient)} />
-      <div className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-cyan-400/[0.065] blur-[70px] transition-opacity duration-500 group-hover:opacity-150" />
+      {!touchInput && <div className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-cyan-400/[0.065] blur-[70px] transition-opacity duration-500 group-hover:opacity-150" />}
 
       <div className="relative z-10 flex h-full flex-col p-4 sm:p-5 md:p-6">
         <ProjectPreview title={project.title} />
@@ -137,15 +138,15 @@ export default function ProjectCard({ project, index, onClick }: ProjectCardProp
           {project.tech.length > 3 && <span className="text-[9px] text-white/35">+{project.tech.length - 3}</span>}
         </div>
 
-        <h3 className="mb-1.5 text-xl font-display font-semibold tracking-tight text-white transition-colors group-hover:text-cyan-100 sm:text-2xl">
+        <h3 className={cn("mb-1.5 text-xl font-display font-semibold tracking-tight text-white sm:text-2xl", !touchInput && "transition-colors group-hover:text-cyan-100")}>
           {project.title}
         </h3>
         <p className="line-clamp-2 text-xs leading-relaxed text-slate-300/60 sm:text-sm">{project.description}</p>
 
         <div className="mt-auto flex items-center justify-between border-t border-white/[0.07] pt-3.5">
           <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/35">View project details</span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.035] text-white/55 transition-all duration-300 group-hover:border-cyan-200/25 group-hover:bg-cyan-100/10 group-hover:text-cyan-100">
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <span className={cn("flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.035] text-white/55", !touchInput && "transition-all duration-300 group-hover:border-cyan-200/25 group-hover:bg-cyan-100/10 group-hover:text-cyan-100")}>
+            <ArrowUpRight className={cn("h-4 w-4", !touchInput && "transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5")} />
           </span>
         </div>
       </div>
