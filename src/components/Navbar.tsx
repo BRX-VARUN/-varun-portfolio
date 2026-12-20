@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import ThemeToggle from "./ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -75,7 +74,7 @@ export default function Navbar() {
               whileHover={{ scale: 1.05 }}
             >
               <span className="text-accent">{'<'}</span>
-              <motion.span layoutId="portfolio-brand-v" className="brand-v-shine inline-block text-foreground">V</motion.span>
+              <motion.span className="brand-v-shine inline-block text-foreground">V</motion.span>
               <span className="text-accent">{'/>'}</span>
             </motion.a>
 
@@ -104,14 +103,10 @@ export default function Navbar() {
                   </button>
                 ))}
               </div>
-              <div className="ml-2">
-                <ThemeToggle />
-              </div>
             </div>
 
             {/* Mobile Menu Button */}
             <div className="flex md:hidden items-center gap-2">
-              <ThemeToggle />
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
                 className="w-10 h-10 flex items-center justify-center rounded-full glass glass-hover"
