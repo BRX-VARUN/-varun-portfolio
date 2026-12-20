@@ -129,6 +129,7 @@
 .ambient-scene {
   --pointer-x: 0px;
   --pointer-y: 0px;
+  --scroll-y: 0px;
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -172,7 +173,7 @@
   bottom: -56%;
   height: 100%;
   opacity: 0.11;
-  transform: perspective(680px) rotateX(62deg) translate3d(var(--pointer-x), var(--pointer-y), 0);
+  transform: perspective(680px) rotateX(62deg) translate3d(var(--pointer-x), calc(var(--pointer-y) + var(--scroll-y)), 0);
   transform-origin: center top;
   background-image:
     linear-gradient(rgba(125, 160, 225, 0.27) 1px, transparent 1px),
@@ -189,7 +190,7 @@
   border: 1px solid rgba(132, 164, 219, 0.055);
   border-radius: 48% 48% 18% 18%;
   opacity: 0.55;
-  transform: perspective(900px) rotateY(-35deg) rotateZ(-13deg) translate3d(var(--pointer-x), var(--pointer-y), 0);
+  transform: perspective(900px) rotateY(-35deg) rotateZ(-13deg) translate3d(var(--pointer-x), calc(var(--pointer-y) + var(--scroll-y)), 0);
   box-shadow: inset 0 0 80px rgba(73, 113, 190, 0.025), 0 0 90px rgba(27, 62, 126, 0.04);
 }
 
@@ -216,7 +217,7 @@
 .ambient-architecture-b {
   right: -22%;
   bottom: -16%;
-  transform: perspective(900px) rotateY(35deg) rotateZ(13deg) translate3d(calc(var(--pointer-x) * -1), calc(var(--pointer-y) * -1), 0);
+  transform: perspective(900px) rotateY(35deg) rotateZ(13deg) translate3d(calc(var(--pointer-x) * -1), calc((var(--pointer-y) + var(--scroll-y)) * -1), 0);
 }
 
 .ambient-atmosphere-grain {
