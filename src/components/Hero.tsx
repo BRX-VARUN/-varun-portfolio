@@ -1,15 +1,29 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Sparkles } from "lucide-react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
+  const [introComplete, setIntroComplete] = useState(false);
+
+  useEffect(() => {
+    const onIntroComplete = () => setIntroComplete(true);
+    if (document.documentElement.dataset.portfolioIntroDone === "true") onIntroComplete();
+    window.addEventListener("portfolio:intro-name-arrived", onIntroComplete);
+    return () => window.removeEventListener("portfolio:intro-name-arrived", onIntroComplete);
+  }, []);
   const reveal = {
     hidden: { opacity: 0, y: reduceMotion ? 0 : 22 },
     visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.72, ease } },
+  };
+
+  const titleReveal = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { duration: 0 } },
   };
 
   return (
@@ -18,7 +32,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#060812]/85 to-transparent" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-        <motion.div initial="hidden" animate="visible" className="max-w-3xl">
+        <motion.div initial="hidden" animate={introComplete ? "visible" : "hidden"} className="max-w-3xl">
           <motion.div variants={reveal} className="mb-7 flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200/15 bg-cyan-100/[0.045] px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-100/75 sm:text-xs">
               <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-300 opacity-40" /><span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-300" /></span>
@@ -28,8 +42,8 @@ export default function Hero() {
           </motion.div>
 
           <motion.p variants={reveal} className="mb-2 text-xs font-medium uppercase tracking-[0.35em] text-white/40 sm:text-sm">Hello, I&apos;m</motion.p>
-          <motion.h1 variants={reveal} className="font-display text-[clamp(4.25rem,15vw,9.8rem)] font-semibold uppercase leading-[0.78] tracking-[-0.09em] text-white">
-            VARUN<span className="text-cyan-300">.</span>
+          <motion.h1 variants={titleReveal} className="font-display text-[clamp(4.25rem,15vw,9.8rem)] font-semibold uppercase leading-[0.78] tracking-[-0.09em] text-white">
+            <span data-intro-first-letter className="mr-[-0.09em] inline-block">V</span><span className="inline-block">ARUN</span><span className="text-cyan-300">.</span>
           </motion.h1>
           <motion.div variants={reveal} className="mt-7 flex items-center gap-4 sm:mt-9">
             <span className="h-px w-10 bg-gradient-to-r from-cyan-300 to-violet-400 sm:w-16" />
@@ -51,7 +65,7 @@ export default function Hero() {
 
         <motion.div
           initial={{ opacity: 0, y: reduceMotion ? 0 : 18, scale: reduceMotion ? 1 : 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+          animate={introComplete ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 0, scale: 1 }}
           transition={{ duration: reduceMotion ? 0 : 1, delay: reduceMotion ? 0 : 0.25, ease }}
           className="relative mx-auto w-full max-w-[510px] lg:ml-auto"
           aria-hidden="true"
