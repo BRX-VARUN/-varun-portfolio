@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTouchInput } from "@/lib/useTouchInput";
 import {
   ArrowLeft,
   ArrowRight,
@@ -99,6 +100,7 @@ const projects: Project[] = [
 ];
 
 export default function Projects() {
+  const touchInput = useTouchInput();
   const [selectedProject, setSelectedProject] = useState<number | null>(null);
   const selected = selectedProject === null ? null : projects[selectedProject];
 
@@ -152,34 +154,34 @@ export default function Projects() {
       <AnimatePresence>
         {selected && selectedProject !== null && (
           <motion.div
-            className="fixed inset-0 z-[120] flex items-end justify-center bg-slate-950/65 p-0 backdrop-blur-xl sm:items-center sm:p-5 md:p-8"
-            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            animate={{ opacity: 1, backdropFilter: "blur(18px)" }}
-            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            transition={{ duration: 0.32 }}
+            className="fixed inset-0 z-[120] flex items-end justify-center bg-slate-950/75 p-0 backdrop-blur-none sm:items-center sm:bg-slate-950/65 sm:p-5 sm:backdrop-blur-xl md:p-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: touchInput ? 0.18 : 0.28 }}
             onMouseDown={(event) => {
               if (event.target === event.currentTarget) setSelectedProject(null);
             }}
           >
             <motion.div
               key={selected.title}
-              layoutId={`featured-project-${selected.title}`}
+              layoutId={touchInput ? undefined : `featured-project-${selected.title}`}
               role="dialog"
               aria-modal="true"
               aria-labelledby="featured-project-title"
-              initial={{ opacity: 0.72, y: 64, scale: 0.96, rotateX: 5 }}
+              initial={touchInput ? { opacity: 0, y: 12 } : { opacity: 0.72, y: 64, scale: 0.96, rotateX: 5 }}
               animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-              exit={{ opacity: 0, y: 52, scale: 0.97, rotateX: -3 }}
-              transition={{ type: "spring", stiffness: 220, damping: 26, mass: 0.8 }}
-              className="relative flex h-[100dvh] w-full max-w-6xl flex-col overflow-hidden rounded-t-[1.5rem] border border-white/10 bg-[#0c0e16] pb-[env(safe-area-inset-bottom)] shadow-[0_30px_140px_rgba(0,0,0,0.72)] sm:h-[min(88dvh,900px)] sm:rounded-[2rem] sm:pb-0"
+              exit={touchInput ? { opacity: 0, y: 8 } : { opacity: 0, y: 52, scale: 0.97, rotateX: -3 }}
+              transition={touchInput ? { type: "tween", duration: 0.18 } : { type: "spring", stiffness: 220, damping: 26, mass: 0.8 }}
+              className="relative flex h-[100dvh] w-full max-w-6xl flex-col overflow-hidden rounded-t-[1.5rem] border border-white/10 bg-[#0c0e16] pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] shadow-[0_30px_140px_rgba(0,0,0,0.72)] sm:h-[min(88dvh,900px)] sm:rounded-[2rem] sm:pb-0 sm:pt-0"
               style={{ transformPerspective: 1400 }}
             >
               <div className={selected.gradient + " pointer-events-none absolute inset-0 opacity-80"} />
               <motion.div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-accent/15 blur-[100px]"
-                animate={{ x: [0, -40, 0], y: [0, 30, 0], scale: [0.9, 1.18, 0.9] }}
-                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                animate={touchInput ? undefined : { x: [0, -40, 0], y: [0, 30, 0], scale: [0.9, 1.18, 0.9] }}
+                transition={touchInput ? undefined : { duration: 8, repeat: Infinity, ease: "easeInOut" }}
               />
               <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
 
@@ -208,27 +210,27 @@ export default function Projects() {
                   key={selected.title + "-content"}
                   data-lenis-prevent-wheel
                   data-lenis-prevent-touch
-                  initial={{ opacity: 0, y: 18, filter: "blur(8px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -12, filter: "blur(5px)" }}
+                  initial={touchInput ? { opacity: 0, y: 8 } : { opacity: 0, y: 18, filter: "blur(8px)" }}
+                  animate={touchInput ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={touchInput ? { opacity: 0 } : { opacity: 0, y: -12, filter: "blur(5px)" }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain"
                 >
                   <div className="grid min-h-full lg:grid-cols-[0.88fr_1.12fr]">
                     <aside className="relative flex flex-col justify-center border-b border-white/[0.08] p-5 sm:p-8 lg:sticky lg:top-0 lg:h-fit lg:min-h-full lg:border-b-0 lg:border-r">
                       <motion.div
-                        initial={{ opacity: 0, scale: 0.94, rotateY: -7 }}
-                        animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                        initial={touchInput ? { opacity: 0 } : { opacity: 0, scale: 0.94, rotateY: -7 }}
+                        animate={touchInput ? { opacity: 1 } : { opacity: 1, scale: 1, rotateY: 0 }}
                         transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                        style={{ transformPerspective: 900 }}
+                        style={touchInput ? undefined : { transformPerspective: 900 }}
                         className="relative"
                       >
                         <ProjectPreview title={selected.title} large />
                         <motion.div
                           aria-hidden="true"
                           className="pointer-events-none absolute -inset-2 -z-10 rounded-2xl border border-white/[0.06]"
-                          animate={{ opacity: [0.25, 0.65, 0.25], scale: [0.985, 1.015, 0.985] }}
-                          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                          animate={touchInput ? undefined : { opacity: [0.25, 0.65, 0.25], scale: [0.985, 1.015, 0.985] }}
+                          transition={touchInput ? undefined : { duration: 4, repeat: Infinity, ease: "easeInOut" }}
                         />
                       </motion.div>
                       {selected.tech.length > 0 && (
@@ -270,7 +272,7 @@ export default function Projects() {
                       <motion.h3
                         id="featured-project-title"
                         initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
-                        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                        animate={touchInput ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
                         transition={{ duration: 0.45, delay: 0.1 }}
                         className="text-4xl font-display font-bold tracking-tight text-white sm:text-5xl"
                       >
