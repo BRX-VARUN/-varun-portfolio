@@ -215,7 +215,7 @@ export default function Experience() {
                   layoutId={touchInput ? undefined : `learning-project-${project.id}`}
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className={`group relative block w-full overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#090e19]/70 p-5 text-left shadow-[0_22px_65px_rgba(0,0,0,.15)] backdrop-blur-none sm:backdrop-blur-lg transition-[border-color,background-color] hover:border-cyan-100/20 hover:bg-[#0b1220]/85 sm:rounded-[2rem] sm:p-7 md:p-8 ${activeIndex === index ? "invisible" : ""}`}
+                  className={`group relative block w-full overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#090e19]/70 p-5 text-left shadow-[0_22px_65px_rgba(0,0,0,.15)] backdrop-blur-none sm:backdrop-blur-lg ${touchInput ? "" : "transition-[border-color,background-color] hover:border-cyan-100/20 hover:bg-[#0b1220]/85"} sm:rounded-[2rem] sm:p-7 md:p-8 ${activeIndex === index ? "invisible" : ""}`}
                   whileHover={touchInput ? undefined : { y: -3 }}
                   whileTap={touchInput ? undefined : { scale: 0.99 }}
                   aria-label={`Open details for ${project.title}`}
@@ -311,7 +311,7 @@ export default function Experience() {
                   {activeProject.sections.map((section, sectionIndex) => (
                     <motion.section
                       key={section.title}
-                      initial={{ opacity: 0, y: 22 }}
+                      initial={touchInput ? false : { opacity: 0, y: 22 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.45, delay: 0.08 + sectionIndex * 0.08, ease: [0.22, 1, 0.36, 1] }}
                     >
