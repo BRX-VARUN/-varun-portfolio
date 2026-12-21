@@ -34,7 +34,7 @@ function NexusPreview({ large = false }: { large?: boolean }) {
   const reduceMotion = useReducedMotion();
   const touchInput = useTouchInput();
   return (
-    <div className={cn("relative overflow-hidden rounded-xl border border-cyan-300/10 bg-[#0b1020]/90 p-3", large ? "h-[180px] sm:h-[220px] sm:p-5" : "h-[116px] sm:h-[124px]")}>
+    <div className={cn("project-preview-surface relative overflow-hidden rounded-xl border border-cyan-300/10 bg-[#0b1020]/90 p-3", large ? "h-[180px] sm:h-[220px] sm:p-5" : "h-[132px] sm:h-[145px]")}>
       <motion.div
         className="absolute -right-8 -top-14 h-36 w-36 rounded-full bg-cyan-400/20 blur-3xl"
         animate={reduceMotion || touchInput ? undefined : { x: [0, -12, 0], y: [0, 10, 0], scale: [1, 1.18, 1] }}
@@ -78,7 +78,7 @@ function VisualFlowPreview({ large = false }: { large?: boolean }) {
   const reduceMotion = useReducedMotion();
   const touchInput = useTouchInput();
   return (
-    <div className={cn("relative overflow-hidden rounded-xl border border-violet-300/15 bg-[#100d20] p-3", large ? "h-[180px] sm:h-[220px] sm:p-5" : "h-[116px] sm:h-[124px]")}>
+    <div className={cn("project-preview-surface relative overflow-hidden rounded-xl border border-violet-300/15 bg-[#100d20] p-3", large ? "h-[180px] sm:h-[220px] sm:p-5" : "h-[132px] sm:h-[145px]")}>
       <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(167,139,250,.14)_1px,transparent_1px),linear-gradient(90deg,rgba(167,139,250,.14)_1px,transparent_1px)] [background-size:20px_20px]" />
       <motion.div className="absolute -right-12 -top-20 h-48 w-48 rounded-full bg-fuchsia-500/20 blur-3xl" animate={reduceMotion || touchInput ? undefined : { scale: [0.85, 1.2, 0.85], opacity: [0.5, 0.9, 0.5] }} transition={reduceMotion || touchInput ? undefined : { duration: 5, repeat: Infinity, ease: "easeInOut" }} />
       <div className="relative mb-2 flex items-center gap-2"><Workflow className="h-3.5 w-3.5 text-fuchsia-200" /><span className="text-[9px] font-semibold tracking-[0.14em] text-violet-100/80">VISUALFLOW <span className="text-fuchsia-300">/</span> LIVE WORKSPACE</span><span className="ml-auto rounded-full border border-lime-300/20 bg-lime-300/10 px-2 py-0.5 text-[7px] tracking-wider text-lime-200">SYNCED</span></div>
@@ -111,7 +111,7 @@ export default function ProjectCard({ project, index, onClick }: ProjectCardProp
       whileInView={reduceMotion || touchInput ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-50px" }}
       transition={touchInput ? { duration: 0.2, delay: index * 0.04 } : { duration: 0.65, delay: index * 0.13, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={reduceMotion || touchInput ? undefined : { y: -5 }}
+      whileHover={reduceMotion || touchInput ? undefined : { y: -7, rotateX: 1.4, rotateY: index === 0 ? -1.2 : 1.2 }}
       whileTap={reduceMotion || touchInput ? undefined : { scale: 0.99 }}
       onClick={onClick}
       onKeyDown={handleKeyDown}
@@ -119,10 +119,11 @@ export default function ProjectCard({ project, index, onClick }: ProjectCardProp
       tabIndex={0}
       aria-label={`Open ${project.title} project details`}
       className={cn(
-        "group relative h-full w-full overflow-hidden rounded-[1.6rem] border border-white/[0.075] bg-[#090e19]/80 p-0 text-left shadow-[0_20px_60px_rgba(0,0,0,.18)]",
+        "project-card-frame group relative h-full w-full overflow-hidden rounded-[1.6rem] border border-white/[0.075] bg-[#090e19]/80 p-0 text-left shadow-[0_20px_60px_rgba(0,0,0,.18)]",
         "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100/50",
         !touchInput && "transition-[border-color,box-shadow,background-color] duration-500 hover:border-cyan-100/20 hover:bg-[#0b1220]/90 hover:shadow-[0_28px_72px_rgba(24,79,146,.13)]"
       )}
+      style={reduceMotion || touchInput ? undefined : { transformPerspective: 1200 }}
     >
       <div className={cn("pointer-events-none absolute inset-0 opacity-75", project.gradient)} />
       {!touchInput && <div className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-cyan-400/[0.065] blur-[70px] transition-opacity duration-500 group-hover:opacity-150" />}

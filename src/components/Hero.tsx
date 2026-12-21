@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -16,20 +16,22 @@ export default function Hero() {
     window.addEventListener("portfolio:intro-name-arrived", onIntroComplete);
     return () => window.removeEventListener("portfolio:intro-name-arrived", onIntroComplete);
   }, []);
+
   const reveal = {
     hidden: { opacity: 0, y: reduceMotion ? 0 : 22 },
     visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.72, ease } },
   };
-
   const titleReveal = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { duration: 0 } },
   };
 
   return (
-    <section id="hero" className="relative flex min-h-screen min-h-[100svh] items-center overflow-hidden px-4 pb-24 pt-28 sm:px-6 lg:pb-20 lg:pt-24">
+    <section id="hero" className="hero-stage relative flex min-h-screen min-h-[100svh] items-center overflow-hidden px-4 pb-24 pt-28 sm:px-6 lg:pb-20 lg:pt-24">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#050811]/75 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#060812]/85 to-transparent" />
+      <div aria-hidden="true" className="hero-ghost-mark">V</div>
+      <div aria-hidden="true" className="absolute left-5 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 text-[9px] font-medium uppercase tracking-[0.25em] text-white/20 xl:flex"><span>01</span><span className="h-20 w-px bg-gradient-to-b from-cyan-200/50 to-transparent" /><span className="[writing-mode:vertical-rl]">Personal site / 2026</span></div>
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         <motion.div initial="hidden" animate={introComplete ? "visible" : "hidden"} className="max-w-3xl">
@@ -61,12 +63,18 @@ export default function Hero() {
               Contact me <ArrowDownRight className="h-4 w-4" />
             </a>
           </motion.div>
+          <motion.div variants={reveal} className="mt-8 flex flex-wrap items-center gap-3 border-t border-white/[0.07] pt-5">
+            <span className="relative flex h-2 w-2 shrink-0"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-30" /><span className="relative h-2 w-2 rounded-full bg-emerald-300" /></span>
+            <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/35">Currently exploring</p>
+            <span className="h-3 w-px bg-white/10" />
+            <p className="text-xs text-white/60">Python <span className="text-cyan-300/60">/</span> ML foundations <span className="text-cyan-300/60">/</span> interface design</p>
+          </motion.div>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: reduceMotion ? 0 : 18, scale: reduceMotion ? 1 : 0.98 }}
           animate={introComplete ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 0, scale: 1 }}
-          transition={{ duration: reduceMotion ? 0 : 1, delay: reduceMotion ? 0 : 0.25, ease }}
+          transition={{ duration: reduceMotion ? 0 : 0.8, delay: reduceMotion ? 0 : 0.08, ease }}
           className="relative mx-auto w-full max-w-[510px] lg:ml-auto"
           aria-hidden="true"
         >
@@ -74,11 +82,14 @@ export default function Hero() {
           <div className="relative overflow-hidden rounded-[1.8rem] border border-white/[0.09] bg-[#080d18]/65 p-4 shadow-[0_32px_100px_rgba(0,0,0,0.34)] backdrop-blur-xl sm:rounded-[2.25rem] sm:p-6">
             <div className="absolute inset-0 bg-[linear-gradient(140deg,rgba(121,170,255,.075),transparent_36%,transparent_68%,rgba(129,92,255,.055))]" />
             <div className="relative flex items-center justify-between border-b border-white/[0.07] pb-4">
-              <div className="flex items-center gap-2.5"><span className="grid h-8 w-8 place-items-center rounded-xl border border-cyan-200/15 bg-cyan-100/[0.06] text-cyan-200"><BrainCircuit className="h-4 w-4" /></span><span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/55">Curiosity → Systems</span></div>
+              <div className="flex items-center gap-2.5"><span className="grid h-8 w-8 place-items-center rounded-xl border border-cyan-200/15 bg-cyan-100/[0.06] text-cyan-200"><BrainCircuit className="h-4 w-4" /></span><span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/55">Curiosity / Systems</span></div>
               <Sparkles className="h-4 w-4 text-violet-200/55" />
             </div>
 
             <div className="relative mx-auto my-2 grid aspect-square w-full max-w-[330px] place-items-center sm:my-4">
+              <span className="hero-crosshair hero-crosshair-a" />
+              <span className="hero-crosshair hero-crosshair-b" />
+              <span className="absolute right-[3%] top-[8%] font-mono text-[8px] tracking-[0.18em] text-cyan-100/30">SYS.01 / ACTIVE</span>
               <motion.div className="absolute inset-[8%] rounded-full border border-cyan-100/[0.09]" animate={reduceMotion ? undefined : { rotate: 360 }} transition={{ duration: 78, repeat: Infinity, ease: "linear" }} />
               <motion.div className="absolute inset-[19%] rounded-full border border-dashed border-violet-100/[0.11]" animate={reduceMotion ? undefined : { rotate: -360 }} transition={{ duration: 98, repeat: Infinity, ease: "linear" }} />
               <div className="absolute inset-[29%] rounded-full bg-[radial-gradient(circle,rgba(54,116,206,.22),rgba(25,55,107,.11)_48%,transparent_72%)]" />

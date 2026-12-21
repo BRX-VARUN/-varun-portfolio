@@ -228,6 +228,126 @@
   background-size: 5px 5px;
 }
 
+/* A quiet field of distant stars gives the dark canvas some depth. */
+.ambient-scene::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: 0.42;
+  background-image:
+    radial-gradient(1px 1px at 8% 18%, rgba(194, 229, 255, .8) 98%, transparent),
+    radial-gradient(1px 1px at 23% 72%, rgba(255, 255, 255, .62) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 37% 31%, rgba(125, 211, 252, .72) 98%, transparent),
+    radial-gradient(1px 1px at 59% 12%, rgba(255, 255, 255, .58) 98%, transparent),
+    radial-gradient(1px 1px at 71% 66%, rgba(196, 181, 253, .68) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 38%, rgba(165, 243, 252, .75) 98%, transparent),
+    radial-gradient(1px 1px at 94% 84%, rgba(255, 255, 255, .6) 98%, transparent);
+  animation: star-breathe 7s ease-in-out infinite alternate;
+}
+
+.hero-stage::before {
+  position: absolute;
+  top: 50%;
+  right: -10%;
+  width: min(65vw, 900px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  content: "";
+  background: radial-gradient(circle, rgba(30, 64, 110, .1), rgba(13, 28, 55, .045) 42%, transparent 70%);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hero-ghost-mark {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  color: transparent;
+  font-family: var(--font-geist), sans-serif;
+  font-size: clamp(28rem, 57vw, 55rem);
+  font-weight: 700;
+  line-height: .72;
+  letter-spacing: -.13em;
+  -webkit-text-stroke: 1px rgba(157, 193, 235, .035);
+  transform: translateY(-48%);
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero-crosshair {
+  position: absolute;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(165, 243, 252, .3);
+  border-style: solid;
+}
+
+.hero-crosshair-a {
+  top: 12%;
+  left: 12%;
+  border-width: 1px 0 0 1px;
+}
+
+.hero-crosshair-b {
+  right: 12%;
+  bottom: 12%;
+  border-width: 0 1px 1px 0;
+}
+
+.project-card-frame::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  content: "";
+  background: linear-gradient(112deg, transparent 28%, rgba(149, 220, 255, .055) 48%, transparent 68%);
+  transform: translateX(-120%);
+  transition: transform 750ms cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+
+.project-preview-surface::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(to bottom, transparent 0 47%, rgba(125, 211, 252, .1) 49%, transparent 51% 100%);
+  background-size: 100% 240%;
+  animation: preview-scan 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes preview-scan {
+  from { background-position: 0 0; }
+  to { background-position: 0 240%; }
+}
+
+@keyframes star-breathe {
+  from { opacity: .24; }
+  to { opacity: .5; }
+}
+
+/* A fine cyan edge catches the light when a project or skill is in focus. */
+.glass,
+.gradient-border {
+  transition: border-color 240ms ease, box-shadow 240ms ease, background-color 240ms ease;
+}
+
+.section-heading {
+  text-shadow: 0 0 55px rgba(96, 165, 250, .08);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .glass:hover {
+    border-color: rgba(125, 211, 252, .17);
+    box-shadow: 0 18px 65px rgba(8, 20, 42, .22), 0 0 30px rgba(34, 211, 238, .035);
+  }
+
+  .project-card-frame:hover::after {
+    transform: translateX(120%);
+  }
+}
+
 @keyframes aurora-drift-a {
   from { transform: translate3d(-2vw, -1vh, 0) scale(0.94); }
   to { transform: translate3d(6vw, 5vh, 0) scale(1.08); }
@@ -253,6 +373,8 @@
 @media (prefers-reduced-motion: reduce) {
   .ambient-aurora,
   .ambient-architecture,
+  .ambient-scene::after,
+  .project-preview-surface::after,
   .brand-v-shine {
     animation: none !important;
     transform: none !important;

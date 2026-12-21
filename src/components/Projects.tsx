@@ -139,7 +139,7 @@ export default function Projects() {
           <span className="mb-2 hidden font-mono text-[10px] tracking-[0.2em] text-white/25 lg:block">02 PROJECTS</span>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:auto-rows-[340px] lg:gap-5">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:auto-rows-[380px] lg:gap-5">
           {projects.map((project, index) => (
             <ProjectCard
               key={project.title}
